@@ -10,7 +10,10 @@ RESULTS_DIR = REPO_ROOT / "results"
 RESULTS_PARALLEL_DIR = REPO_ROOT / "results_parallel"
 PLOTS_DIR = REPO_ROOT / "plots"
 FIGURES_DIR = REPO_ROOT / "figures"
-REPORT_DIR = REPO_ROOT / "Report"
+# The manuscript is kept outside the repo, in the project folder's Report/
+# (sibling of the clone); fall back to python/Report if that folder is absent.
+_PROJECT_REPORT_DIR = REPO_ROOT.parents[1] / "Report"
+REPORT_DIR = _PROJECT_REPORT_DIR if _PROJECT_REPORT_DIR.is_dir() else REPO_ROOT / "Report"
 REPORT_FIGS_DIR = REPORT_DIR / "figs"
 NOTEBOOKS_DIR = REPO_ROOT / "Notebooks"
 

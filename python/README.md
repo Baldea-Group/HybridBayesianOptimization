@@ -47,15 +47,15 @@ python functions.py
 ├── tacc_generate_launcher_commands.py # Generate SLURM job array commands
 ├── tacc_gather_results.py            # Merge parallel job results
 │
-├── Report/               # LaTeX manuscript and report figures
-│   ├── main.tex
-│   ├── figs/             # Publication figures (EPS/PDF)
-│   └── generate_sfr_figures.py
 ├── Notebooks/            # Jupyter notebooks for exploration
 ├── figures/              # Quick-reference regret plots (PNG)
 ├── _archive/             # Archived results
 └── presentation.mplstyle # Matplotlib style for presentations
 ```
+
+The LaTeX manuscript is not part of this repository. `generate_sfr_figures.py` and
+`Notebooks/analyze_results.ipynb` save publication figures to `utils.REPORT_FIGS_DIR`,
+which is the `Report/figs/` folder next to the clone when it exists (else `python/Report/figs/`).
 
 ## Method
 

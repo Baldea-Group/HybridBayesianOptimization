@@ -10,6 +10,9 @@ build/
 # Results and generated plots
 plots*/
 
+# Manuscript (kept outside the repo; see utils.REPORT_DIR)
+Report/
+
 # Generated TACC files
 logs/
 
