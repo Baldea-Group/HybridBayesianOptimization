@@ -17,7 +17,7 @@ references:
     doi: "10.1002/aic.70228"
     scope: "Cite this paper if you use the MATLAB code in matlab/"
   - type: article
-    title: "[Title -- to be updated upon publication]"
+    title: "Exploiting Separability in Multi-Scale Grey-Box Bayesian Optimization"
     authors:
       - family-names: Hammond
         given-names: Joshua E.
@@ -31,5 +31,6 @@ references:
       - family-names: Baldea
         given-names: Michael
         affiliation: "The University of Texas at Austin"
+    journal: "AIChE Journal (under review)"
     year: 2026
     scope: "Cite this paper if you use the Python code in python/"

@@ -39,14 +39,25 @@ Extended Python implementation with a 13-problem benchmark suite, multiple acqui
 
 ### Extended Benchmark Paper (Python code)
 
-> Hammond, J. E., Soderstrom, T. A., Korgel, B. A., & Baldea, M. (2026). [Title -- to be updated upon publication]. *Preprint*.
+> Hammond, J. E., Soderstrom, T. A., Korgel, B. A., & Baldea, M. (2026). Exploiting Separability in Multi-Scale Grey-Box Bayesian Optimization. *AIChE Journal* (under review).
 
 ```bibtex
 @article{Hammond2026,
   author  = {Hammond, Joshua E. and Soderstrom, Tyler A. and Korgel, Brian A. and Baldea, Michael},
-  title   = {[Title -- to be updated upon publication]},
-  journal = {[Journal -- to be updated]},
+  title   = {Exploiting Separability in Multi-Scale Grey-Box {B}ayesian Optimization},
+  journal = {AIChE Journal},
   year    = {2026},
-  note    = {Preprint}
+  note    = {Under review}
 }
 ```
+
+## Code Versions
+
+Code repository: <https://github.com/Baldea-Group/HybridBayesianOptimization>
+
+| Tag / branch | Contents |
+|---|---|
+| `aiche-submission` (tag, commit `3ddc3a7`) | Code and results (`results_parallel/`, 2,730 runs) used for the AIChE Journal submission. Files are at the repository root at this tag; they were later moved into `python/` without content changes. |
+| `AIChE-rev-1` (branch) | Work in progress for the first AIChE Journal revision. It will be tagged when the revision is complete. |
+
+See [python/README.md](python/README.md) for how to reproduce the results.
