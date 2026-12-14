@@ -367,6 +367,7 @@ def _optimize_acquisition(
     n_sobol: int = 4096,
     n_local_starts: int = 5,
     refine: bool = False,
+    diagnostics: Optional[list] = None,
 ) -> np.ndarray:
     """Maximize acquisition function over [0,1]^n_dim using Sobol + L-BFGS-B.
 
@@ -383,6 +384,9 @@ def _optimize_acquisition(
         rng: Random number generator
         n_sobol: Number of Sobol points (rounded up to next power of 2)
         n_local_starts: Number of L-BFGS-B restarts from best Sobol points
+        diagnostics: If a list is given, one dict per call is appended with
+            the max acquisition value on the grid and the fraction of grid
+            points where it is exactly zero. Does not affect the result.
 
     Returns:
         Best point in [0,1]^n_dim
@@ -396,6 +400,11 @@ def _optimize_acquisition(
     X_sobol = sobol_engine.random(n_sobol_actual)  # shape (n_sobol_actual, n_dim)
 
     acq_values = acq_func(X_sobol, gpr, y_best)
+    if diagnostics is not None:
+        diagnostics.append({
+            'max_acq': float(np.nanmax(acq_values)),
+            'frac_zero': float(np.mean(acq_values == 0.0)),
+        })
     top_indices = np.argsort(acq_values)[-n_local_starts:]
 
     best_x = X_sobol[top_indices[-1]]
@@ -714,7 +723,8 @@ def solve_blackbox_bo(
     verbose: bool = True,
     return_history: bool = False,
     xi: float = 0.01,
-    kappa: float = 2.0
+    kappa: float = 2.0,
+    acq_diagnostics: bool = False
 ) -> dict:
     """
     Solve problem as black-box using Bayesian Optimization.
@@ -737,12 +747,16 @@ def solve_blackbox_bo(
         return_history: Whether to return full optimization history
         xi: Exploration-exploitation trade-off for EI/PI/mWB2 (higher = more exploration)
         kappa: Exploration parameter for LCB/UCB (higher = more exploration)
+        acq_diagnostics: If True, record per-iteration acquisition statistics
+            (max value, fraction of exact zeros) in results['acq_diagnostics'].
+            Does not change the optimization.
 
     Returns:
         Dictionary with optimization results
     """
     rng = np.random.default_rng(seed)
     problem.reset_counters()
+    acq_diag = [] if acq_diagnostics else None
 
     x_lower, x_upper = problem.get_full_bounds()
     n_x = problem.n_x_wb + problem.n_x_bb
@@ -860,6 +874,7 @@ def solve_blackbox_bo(
         try:
             best_norm = _optimize_acquisition(
                 acq_func, gpr, np.min(Y_sample), n_x, rng,
+                diagnostics=acq_diag,
             )
             x_next = x_lower + best_norm * (x_upper - x_lower)
         except (np.linalg.LinAlgError, ValueError) as e:
@@ -942,6 +957,9 @@ def solve_blackbox_bo(
         results['best_g'] = G_sample[best_idx]
         results['is_feasible'] = np.all(G_sample[best_idx] <= 1e-6)
 
+    if acq_diag is not None:
+        results['acq_diagnostics'] = acq_diag
+
     if return_history:
         results['X_history'] = X_sample
         results['Y_history'] = Y_true
@@ -977,7 +995,8 @@ def solve_bilevel_bo(
     return_history: bool = False,
     xi: float = 0.01,
     kappa: float = 2.0,
-    inner_solver: str = 'global'
+    inner_solver: str = 'global',
+    acq_diagnostics: bool = False
 ) -> dict:
     """
     Solve bi-level problem using Bayesian Optimization for outer problem.
@@ -1002,12 +1021,16 @@ def solve_bilevel_bo(
         xi: Exploration-exploitation trade-off for EI/PI/mWB2 (higher = more exploration)
         kappa: Exploration parameter for LCB/UCB (higher = more exploration)
         inner_solver: Inner optimization method ('multistart' or 'global')
+        acq_diagnostics: If True, record per-iteration acquisition statistics
+            (max value, fraction of exact zeros) in results['acq_diagnostics'].
+            Does not change the optimization.
 
     Returns:
         Dictionary with optimization results
     """
     rng = np.random.default_rng(seed)
     problem.reset_counters()
+    acq_diag = [] if acq_diagnostics else None
 
     has_constraints = problem.g is not None and problem.n_g > 0
     maximize = problem.maximize
@@ -1149,6 +1172,7 @@ def solve_bilevel_bo(
         try:
             best_norm = _optimize_acquisition(
                 acq_func, gpr, np.min(Y_sample), problem.n_x_bb, rng,
+                diagnostics=acq_diag,
             )
             x_bb_next = bb_lower + best_norm * (bb_upper - bb_lower)
         except (np.linalg.LinAlgError, ValueError) as e:
@@ -1233,6 +1257,9 @@ def solve_bilevel_bo(
     if has_constraints:
         results['best_g'] = G_sample[best_idx]
         results['is_feasible'] = Feasible[best_idx]
+
+    if acq_diag is not None:
+        results['acq_diagnostics'] = acq_diag
 
     if return_history:
         results['X_bb_history'] = X_bb_sample
