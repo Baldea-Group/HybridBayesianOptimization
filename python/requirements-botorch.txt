@@ -13,3 +13,4 @@ torch==2.15.0
 botorch==0.18.1
 gpytorch==1.15.2
 linear_operator==0.6.1
+paramiko==4.0.0   # needed by TACC pylauncher

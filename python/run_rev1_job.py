@@ -46,6 +46,8 @@ TORCH_ARMS = {'bb_cei', 'bi_logei'}
 
 
 def _git_commit() -> str:
+    if os.environ.get('BO_GIT_COMMIT'):  # set by tacc_launch_rev1.slurm (runs from a /tmp copy)
+        return os.environ['BO_GIT_COMMIT']
     here = Path(__file__).resolve().parent
     try:
         sha = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=here,
