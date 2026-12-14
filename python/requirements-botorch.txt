@@ -1,0 +1,15 @@
+# Environment for the AIChE J. revision-1 runs (run_rev1_job.py).
+# Versions validated locally (Windows, Python 3.12.12), 2026-12.
+# Build on TACC, e.g.:
+#   conda create -n bo-botorch python=3.12
+#   conda activate bo-botorch
+#   pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
+#   pip install -r requirements-botorch.txt
+numpy==2.4.1
+scipy==1.16.3
+scikit-learn==1.8.0
+matplotlib
+torch==2.15.0
+botorch==0.18.1
+gpytorch==1.15.2
+linear_operator==0.6.1
