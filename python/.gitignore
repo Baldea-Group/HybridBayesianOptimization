@@ -50,3 +50,6 @@ Thumbs.db
 # Claude Code
 .claude/
 CLAUDE.md
+
+# Local pilot outputs (rev1/local_pilot.py)
+rev1/pilot/
