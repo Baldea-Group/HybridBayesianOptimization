@@ -16,9 +16,9 @@
 #
 # The jobs run from node-local /tmp: the code and a packed copy of the conda
 # env are staged there, so 128 concurrent Python processes do not import from
-# Lustre and pylauncher's per-task files stay off $WORK. Finished results are
-# copied back to results_rev1/ every 10 min and at exit; pylauncher's task
-# logs come back as logs/pylauncher_<jobid>.tgz.
+# Lustre and pylauncher's scratch files stay off $WORK. Each task writes its
+# result straight to results_rev1/ on $WORK when it finishes, and its output
+# to logs/rev1_tasks_<jobid>/<problem>_<arm>_rep<N>.log.
 # Pack the env once (login node), and again after any change to it:
 #   conda activate bo-botorch
 #   mkdir -p $WORK/local/envpacks && tar -C $CONDA_PREFIX -cf $WORK/local/envpacks/bo-botorch.tar .
@@ -39,21 +39,17 @@ export BO_GIT_COMMIT="$(git rev-parse HEAD)${DIRTY:+-dirty}"
 echo "commit $BO_GIT_COMMIT  cmdfile $CMDFILE  $(wc -l < "$CMDFILE") jobs"
 
 RUN=/tmp/bo_rev1_$SLURM_JOB_ID
-mkdir -p "$RUN/env" "$RUN/results_rev1" "$SRC/results_rev1"
+TASKLOGS=$SRC/logs/rev1_tasks_$SLURM_JOB_ID
+mkdir -p "$RUN/env" "$SRC/results_rev1" "$TASKLOGS"
+trap 'rm -rf "$RUN"' EXIT
 tar -xf "$ENVTAR" -C "$RUN/env"
-cp ./*.py "$CMDFILE" "$RUN/"
-cp results_rev1/*.pkl "$RUN/results_rev1/" 2>/dev/null   # finished jobs are skipped
-
-sync_back() { cp -u "$RUN"/results_rev1/*.pkl "$SRC/results_rev1/" 2>/dev/null; }
-finish() {
-    [ -d "$RUN" ] || return 0
-    sync_back
-    tar -C "$RUN" -czf "$SRC/logs/pylauncher_$SLURM_JOB_ID.tgz" "pylauncher_tmp$SLURM_JOB_ID" 2>/dev/null
-    rm -rf "$RUN"
-}
-trap finish EXIT
-trap 'finish; exit 1' TERM
-( while sleep 600; do sync_back; done ) &
+cp ./*.py "$RUN/"
+# Point each command's --outdir at results_rev1/ on $WORK (finished jobs are
+# skipped) and send its output to its own log file.
+awk -v out="$SRC/results_rev1" -v logs="$TASKLOGS" '
+    { sub(/--outdir [^ ]+/, "--outdir " out)
+      print $0 " > " logs "/" $5 "_" $7 "_rep" $9 ".log 2>&1" }' \
+    "$CMDFILE" > "$RUN/$CMDFILE"
 
 cd "$RUN"
 export PATH="$RUN/env/bin:$PATH"
@@ -65,4 +61,4 @@ export OPENBLAS_NUM_THREADS=1
 
 module load pylauncher
 python -c "import pylauncher; pylauncher.ClassicLauncher('$CMDFILE', cores=1)"
-echo "$(ls "$RUN"/results_rev1/*.pkl 2>/dev/null | wc -l) result files in /tmp at end"
+echo "$(ls "$SRC"/results_rev1/*.pkl 2>/dev/null | wc -l) result files in $SRC/results_rev1"
