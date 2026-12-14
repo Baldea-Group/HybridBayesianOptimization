@@ -50,7 +50,8 @@ def _git_commit() -> str:
     try:
         sha = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=here,
                              capture_output=True, text=True).stdout.strip()
-        dirty = subprocess.run(['git', 'status', '--porcelain', '--', '.'], cwd=here,
+        dirty = subprocess.run(['git', '--no-optional-locks', 'status', '--porcelain',
+                                '--untracked-files=no', '--', '.'], cwd=here,
                                capture_output=True, text=True).stdout.strip()
         return sha + ('-dirty' if dirty else '')
     except OSError:

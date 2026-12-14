@@ -14,8 +14,8 @@
 #   python tacc_generate_rev1_commands.py     (also creates logs/)
 # Estimated ~55-75 core-h for the default 780 jobs -> ~1-1.5 h on one node.
 
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-cd "$SCRIPT_DIR"
+# Under sbatch, $0 is Slurm's spooled copy of this script; run from the submit dir.
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")}"
 
 eval "$(conda shell.bash hook)"
 conda activate bo-botorch   # bo + torch/botorch; see requirements-botorch.txt
