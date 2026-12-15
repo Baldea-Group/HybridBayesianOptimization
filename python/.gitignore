@@ -53,3 +53,6 @@ CLAUDE.md
 
 # Local pilot outputs (rev1/local_pilot.py)
 rev1/pilot/
+rev1/*.log
+rev1/test_rev1_output.txt
+rev1/_cache/

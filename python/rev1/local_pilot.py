@@ -101,8 +101,9 @@ def compare():
                       ('bilevel_bo_ei_multistart', 'X_bb_history'),
                       ('bilevel_bo_ei_global', 'X_bb_history')]:
             init_ok &= np.allclose(new[k][xk][0][:50], old[k][xk][0][:50], atol=1e-12)
-            init_ok &= np.allclose(new[k]['Y_history'][0][:50],
-                                   old[k]['Y_history'][0][:50], atol=1e-8)
+            # inner SLSQP solves differ across machines at the ftol (1e-6) level
+            yn, yo = new[k]['Y_history'][0][:50], old[k]['Y_history'][0][:50]
+            init_ok &= bool(np.all(np.abs(yn - yo) <= 1e-6 * np.maximum(1.0, np.abs(yo))))
             ro = abs(old[k]['regrets'][0][-1])
             rn = abs(new[k]['regrets'][0][-1])
             cols.append(f"{np.log10(max(ro, 1e-12)):7.2f}/{np.log10(max(rn, 1e-12)):7.2f}")
