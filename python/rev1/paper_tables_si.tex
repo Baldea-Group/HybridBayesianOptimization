@@ -1,0 +1,145 @@
+%% ---- Table: final regret at best xi (n_init = 50)
+Small-Feasible-Region & 2 & $4.8\times10^{-3}$ & 292 & 0.01 & $4.4\times10^{-4}$ & 209 & 0.001 & $3.3\times10^{-2}$ & 912 & 0.1 \\
+Small-Feasible-Region-2 & 2 & $2.4\times10^{-2}$ & 334 & 0.01 & $3.1\times10^{-6}$ & 210 & 0.001 & $5.7\times10^{-6}$ & 251 & 0.01 \\
+Rastrigin & 3 & $1.8$ & 400 & 0.001 & $2.6\times10^{-3}$ & 155 & 1 & $2.6\times10^{-8}$ & 272 & 0.001 \\
+Toy-Hydrology & 2 & $1.1\times10^{-2}$ & 322 & 0.001 & $1.3\times10^{-6}$ & 182 & 0.001 & $7.8\times10^{-6}$ & 258 & 0.001 \\
+Rosen-Suzuki & 4 & $4.9$ & 530 & 0.001 & $2.4\times10^{-2}$ & 386 & 0.05 & $5.7\times10^{-2}$ & 554 & 0.001 \\
+\midrule
+CSTR & 5 & $0.34$ & 586 & 0.05 & $1.9\times10^{-3}$ & 348 & 0.001 & $1.6\times10^{-3}$ & 429 & 0.001 \\
+Heat-Exchanger & 5 & $37$ & 494 & 0.05 & $3.6\times10^{-7}$ & 422 & 0.001 & $3.0\times10^{-7}$ & 472 & 0.001 \\
+PSA & 5 & $0.10$ & 560 & 0.05 & $3.0\times10^{-3}$ & 192 & 0.001 & $9.9\times10^{-4}$ & 429 & 0.01 \\
+Batch-Reactor & 5 & $0.29$ & 501 & 0.01 & $4.6\times10^{-4}$ & 363 & 0.001 & $3.4\times10^{-4}$ & 512 & 0.001 \\
+Distillation & 5 & $3.6\times10^{3}$ & 497 & 0.2 & $3.4\times10^{-3}$ & 349 & 0.001 & $7.8\times10^{-3}$ & 400 & 0.001 \\
+Evaporator & 5 & $0.38$ & 490 & 0.2 & $1.4\times10^{-2}$ & 325 & 0.5 & $2.5\times10^{-2}$ & 417 & 0.01 \\
+Membrane & 5 & $1.2$ & 460 & 0.1 & $4.3\times10^{-5}$ & 284 & 1 & $2.7\times10^{-5}$ & 383 & 0.001 \\
+Williams-Otto & 5 & $0.83$ & 460 & 0.05 & $7.9\times10^{-6}$ & 444 & 0.001 & $4.3\times10^{-6}$ & 3680 & 0.001 \\
+
+%% ---- Table: gmean ratio BB/Bi-SL per (xi, n_init)
+0.001 & 3{,}179 & 2{,}692 & 2{,}281 \\
+0.01 & 1{,}916 & 1{,}206 & 1{,}416 \\
+0.05 & 1{,}384 & 858 & 1{,}019 \\
+0.1 & 1{,}007 & 928 & 716 \\
+0.2 & 726 & 905 & 455 \\
+0.5 & 475 & 501 & 472 \\
+1 & 483 & 460 & 630 \\
+
+%% ---- Table: Bi-SL mean final regret by n_init, xi = 0.01
+Small-Feasible-Region & $1.5\times10^{-3}$ & $1.1\times10^{-3}$ & $9.9\times10^{-4}$ \\
+Small-Feasible-Region-2 & $3.7\times10^{-5}$ & $1.2\times10^{-4}$ & $7.0\times10^{-6}$ \\
+Rastrigin & $0.13$ & $0.10$ & $0.10$ \\
+Toy-Hydrology & $2.4\times10^{-5}$ & $1.0\times10^{-5}$ & $2.0\times10^{-5}$ \\
+Rosen-Suzuki & $2.6\times10^{-2}$ & $0.12$ & $7.6\times10^{-2}$ \\
+\midrule
+CSTR & $1.5\times10^{-3}$ & $1.9\times10^{-3}$ & $1.9\times10^{-3}$ \\
+Heat-Exchanger & $3.1\times10^{-7}$ & $4.4\times10^{-7}$ & $3.9\times10^{-7}$ \\
+PSA & $1.3\times10^{-3}$ & $4.3\times10^{-3}$ & $4.6\times10^{-3}$ \\
+Batch-Reactor & $3.6\times10^{-4}$ & $3.3\times10^{-4}$ & $4.6\times10^{-4}$ \\
+Distillation & $8.2\times10^{-3}$ & $5.6\times10^{-3}$ & $3.4\times10^{-3}$ \\
+Evaporator & $1.7\times10^{-3}$ & $1.0\times10^{-2}$ & $3.5\times10^{-2}$ \\
+Membrane & $7.4\times10^{-5}$ & $1.7\times10^{-4}$ & $1.3\times10^{-4}$ \\
+Williams-Otto & $1.1\times10^{-4}$ & $1.5\times10^{-4}$ & $2.5\times10^{-5}$ \\
+
+%% ---- Table: Bi-SL mean final regret by n_init, xi = best
+Small-Feasible-Region & $1.4\times10^{-3}$ & $1.1\times10^{-3}$ & $4.4\times10^{-4}$ \\
+Small-Feasible-Region-2 & $2.7\times10^{-6}$ & $5.8\times10^{-7}$ & $3.1\times10^{-6}$ \\
+Rastrigin & $7.7\times10^{-3}$ & $6.3\times10^{-3}$ & $2.6\times10^{-3}$ \\
+Toy-Hydrology & $2.4\times10^{-5}$ & $1.4\times10^{-6}$ & $1.3\times10^{-6}$ \\
+Rosen-Suzuki & $7.8\times10^{-3}$ & $6.1\times10^{-2}$ & $2.4\times10^{-2}$ \\
+\midrule
+CSTR & $1.5\times10^{-3}$ & $1.9\times10^{-3}$ & $1.9\times10^{-3}$ \\
+Heat-Exchanger & $2.9\times10^{-7}$ & $4.3\times10^{-7}$ & $3.6\times10^{-7}$ \\
+PSA & $1.3\times10^{-3}$ & $2.2\times10^{-3}$ & $3.0\times10^{-3}$ \\
+Batch-Reactor & $3.4\times10^{-4}$ & $3.3\times10^{-4}$ & $4.6\times10^{-4}$ \\
+Distillation & $8.1\times10^{-3}$ & $5.6\times10^{-3}$ & $3.4\times10^{-3}$ \\
+Evaporator & $1.5\times10^{-3}$ & $8.5\times10^{-3}$ & $1.4\times10^{-2}$ \\
+Membrane & $2.8\times10^{-5}$ & $5.9\times10^{-5}$ & $4.3\times10^{-5}$ \\
+Williams-Otto & $1.6\times10^{-6}$ & $6.1\times10^{-6}$ & $7.9\times10^{-6}$ \\
+
+%% ---- Table: best xi per method (BB, SL, BH) x n_init (5, 25, 50)
+Small-Feasible-Region & 0.01 & 0.001 & 0.01 & 0.001 & 0.01 & 0.001 & 0.01 & 1 & 0.1 \\
+Small-Feasible-Region-2 & 0.05 & 0.1 & 0.01 & 0.001 & 0.001 & 0.001 & 0.001 & 0.001 & 0.01 \\
+Rastrigin & 0.01 & 0.1 & 0.001 & 0.05 & 0.2 & 1 & 0.001 & 0.001 & 0.001 \\
+Toy-Hydrology & 0.001 & 0.001 & 0.001 & 0.01 & 0.001 & 0.001 & 0.001 & 0.001 & 0.001 \\
+Rosen-Suzuki & 1 & 0.05 & 0.001 & 0.05 & 0.05 & 0.05 & 0.5 & 0.1 & 0.001 \\
+\midrule
+CSTR & 0.001 & 0.05 & 0.05 & 0.001 & 0.001 & 0.001 & 0.001 & 0.001 & 0.001 \\
+Heat-Exchanger & 0.05 & 0.001 & 0.05 & 0.001 & 0.001 & 0.001 & 0.001 & 0.01 & 0.001 \\
+PSA & 0.001 & 0.001 & 0.05 & 0.01 & 0.001 & 0.001 & 0.001 & 0.001 & 0.01 \\
+Batch-Reactor & 0.001 & 0.01 & 0.01 & 0.001 & 0.001 & 0.001 & 0.001 & 0.001 & 0.001 \\
+Distillation & 0.2 & 0.001 & 0.2 & 0.001 & 0.001 & 0.001 & 0.001 & 0.001 & 0.001 \\
+Evaporator & 0.2 & 0.5 & 0.2 & 0.001 & 0.2 & 0.5 & 0.01 & 0.01 & 0.01 \\
+Membrane & 0.1 & 0.5 & 0.1 & 0.001 & 0.1 & 1 & 0.001 & 0.001 & 0.001 \\
+Williams-Otto & 0.5 & 0.001 & 0.05 & 0.001 & 0.001 & 0.001 & 0.001 & 0.001 & 0.001 \\
+
+%% ---- Table: crossover evaluations, xi = 0.01
+Small-Feasible-Region & $4.8\times10^{-3}$ & 85 (9/10) & $>$250 (1/10) & 80.5 (9/10) & $>$205 (5/10) & 2/10 \\
+Small-Feasible-Region-2 & $2.4\times10^{-2}$ & 51 & 51 & 29 & 27.5 & 0/10 \\
+Rastrigin & $2.7$ & 19.5 & 18.5 & 11 & 7 & 0/10 \\
+Toy-Hydrology & $1.4\times10^{-2}$ & 22.5 & 22.5 & 9.5 & 9.5 & 0/10 \\
+Rosen-Suzuki & $6.6$ & 10.5 & 10.5 & 8 & 7 & 0/10 \\
+\midrule
+CSTR & $0.36$ & 51 & 51 & 9 & 9.5 & 0/10 \\
+Heat-Exchanger & $76$ & 1 & 1 & 1 & 1 & 0/10 \\
+PSA & $0.11$ & 14.5 & 10.5 & 8.5 & 8 & 0/10 \\
+Batch-Reactor & $0.29$ & 32 & 32 & 6.5 & 7 & 0/10 \\
+Distillation & $3.9\times10^{3}$ & 1.5 & 1.5 & 1 & 1 & 0/10 \\
+Evaporator & $0.42$ & 52 & 68 & 7 & 6.5 & 0/10 \\
+Membrane & $1.3$ & 1 & 1 & 1 & 1 & 0/10 \\
+Williams-Otto & $1.1$ & 3 & 3 & 1.5 & 1.5 & 0/10 \\
+
+%% ---- Table: convergence speed, xi = 0.01
+Small-Feasible-Region & $>$200 & 138 & $>$200 \\
+Small-Feasible-Region-2 & $>$200 & 13 & 23 \\
+Rastrigin & $>$200 & 8.5 & 1 \\
+Toy-Hydrology & $>$200 & 154 & 88 \\
+Rosen-Suzuki & $>$200 & 176 & 121 \\
+\midrule
+CSTR & $>$200 & 17 & 18 \\
+Heat-Exchanger & $>$200 & $>$200 & $>$200 \\
+PSA & $>$200 & $>$200 & 146 \\
+Batch-Reactor & $>$200 & 21 & 18 \\
+Distillation & $>$200 & 1.5 & 2 \\
+Evaporator & $>$200 & 184 & $>$200 \\
+Membrane & $>$200 & $>$200 & $>$200 \\
+Williams-Otto & $>$200 & 1 & 1.5 \\
+
+%% ---- Table: solver benchmark inner_results absolute regret; columns ['SLSQP-50', 'DE', 'SHGO', 'DA', 'BH', 'BH-1000']
+Small-Feas.-Region-1 & 1.1e-16 & --- & --- & 0 & 1.1e-16 & 1.1e-16 \\
+Small-Feas.-Region-2 & 0 & 8.9e-16 & 0 & 0 & 0 & 0 \\
+Rastrigin & 1.8e-15 & 0 & 0 & 3.6e-15 & 1.4e-14 & 0 \\
+Toy-Hydrology & 1.6e-08 & 1.6e-08 & 1.6e-08 & --- & 1.6e-08 & 1.6e-08 \\
+Rosen-Suzuki & 7.1e-13 & 5.3e-13 & 0 & --- & 1.8e-13 & 1.7e-13 \\
+\midrule
+CSTR & 0 & 7.5e-12 & 0 & 4.2e-12 & 1.4e-14 & 0 \\
+Heat-Exchanger & 0 & 6.7e-11 & 0 & 0 & 0 & 0 \\
+PSA & 0 & 1.9e-14 & 1.1e-16 & 2.7e-09 & 0 & 0 \\
+Batch-Reactor & 3.5e-12 & 3.6e-12 & 3.5e-12 & --- & 3.3e-12 & 3.4e-12 \\
+Distillation & 9.6e-05 & 9.9e-04 & --- & --- & 1.0e-03 & 9.9e-04 \\
+Evaporator & 2.0e-11 & 2.0e-11 & 2.0e-11 & --- & 2.0e-11 & 2.0e-11 \\
+Membrane & 0 & 7.4e-13 & 0 & 0 & 0 & 0 \\
+Williams-Otto & 1.5e-10 & 2.7e-12 & 2.3e-12 & --- & 2.4e-12 & 2.3e-12 \\
+\midrule
+Feasible & 13/13 & 12/13 & 11/13 & 7/13 & 13/13 & 13/13 \\
+Median (feasible) & 1.8e-15 & 3.2e-12 & 0 & 0 & 1.4e-14 & 1.1e-16 \\
+Median time (s) & 0.02 & 0.29 & 3.05 & 0.07 & 0.20 & 0.45 \\
+
+%% ---- Table: solver benchmark full_space_results absolute regret; columns ['SLSQP-100', 'DE', 'SHGO', 'DA', 'BH', 'BH-1000']
+Small-Feas.-Region-1 & 1.3e-09 & 1.9e-09 & 1.9e-09 & --- & 1.9e-09 & 1.9e-09 \\
+Small-Feas.-Region-2 & 1.8e-15 & 7.5e-15 & 4.4e-16 & 7.2e-13 & 1.3e-15 & 0 \\
+Rastrigin & 3.9e-14 & 0 & --- & 7.5e-14 & 9.9e-01 & 0 \\
+Toy-Hydrology & 1.6e-08 & 1.6e-08 & --- & --- & 1.6e-08 & 1.6e-08 \\
+Rosen-Suzuki & 1.3e-09 & 4.6e-12 & 5.9e-11 & --- & 1.4e-13 & 1.6e-13 \\
+\midrule
+CSTR & 1.4e-14 & 1.4e-11 & --- & 1.9e-10 & 2.8e-14 & 0 \\
+Heat-Exchanger & 0 & 1.4e-10 & --- & --- & 0 & 0 \\
+PSA & 0 & 1.1e-13 & --- & --- & 0 & 0 \\
+Batch-Reactor & 3.1e-12 & 3.8e-12 & 2.9e-12 & --- & 3.3e-12 & 3.3e-12 \\
+Distillation & 6.0e-05 & 9.9e-04 & --- & --- & 1.0e-03 & 1.0e-03 \\
+Evaporator & 1.9e-11 & 2.0e-11 & 1.9e-11 & --- & 1.9e-11 & 1.9e-11 \\
+Membrane & 0 & 2.8e-12 & --- & 2.0e-09 & 0 & 0 \\
+Williams-Otto & 2.3e-12 & 3.2e-12 & 1.7e-12 & --- & 2.4e-12 & 2.4e-12 \\
+\midrule
+Feasible & 13/13 & 13/13 & 6/13 & 4/13 & 13/13 & 13/13 \\
+Median (feasible) & 2.3e-12 & 4.6e-12 & 1.1e-11 & 9.4e-11 & 2.4e-12 & 1.6e-13 \\
+Median time (s) & 0.25 & 0.97 & 54.18 & 0.14 & 0.39 & 2.48 \\
+
