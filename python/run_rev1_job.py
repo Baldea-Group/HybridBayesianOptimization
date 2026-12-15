@@ -6,6 +6,8 @@ Arms (n_init + n_iter = 250 f^{BB} evaluations for all):
   sobol_bh     Sobol over x^{BB} + inner Basin-Hopping           (comment 2)
   bb_cei       full-space BO, BoTorch LogCEI                     (comment 1)
   bi_logei     bilevel BO, BoTorch LogEI outer, SLSQP inner      (comment 1 control)
+  bb_logei     full-space BO, BoTorch LogEI + adaptive penalty   (matched pair of bi_logei)
+  bi_cei       bilevel BO, BoTorch LogCEI outer, SLSQP inner     (matched pair of bb_cei)
   bb_ei_diag   existing black-box BO (EI), seeded, with EI diagnostics
   bi_ei_diag   existing bilevel BO (EI, SLSQP inner), seeded, with EI diagnostics
 
@@ -41,8 +43,9 @@ from functions import get_all_problems  # noqa: E402
 from solvers import compute_regret, solve_bilevel_bo, solve_blackbox_bo  # noqa: E402
 from solvers_rev1 import solve_bilevel_sobol  # noqa: E402
 
-ARMS = ['sobol_slsqp', 'sobol_bh', 'bb_cei', 'bi_logei', 'bb_ei_diag', 'bi_ei_diag']
-TORCH_ARMS = {'bb_cei', 'bi_logei'}
+ARMS = ['sobol_slsqp', 'sobol_bh', 'bb_cei', 'bi_logei', 'bb_ei_diag', 'bi_ei_diag',
+        'bb_logei', 'bi_cei']
+TORCH_ARMS = {'bb_cei', 'bi_logei', 'bb_logei', 'bi_cei'}
 
 
 def _git_commit() -> str:
@@ -96,7 +99,15 @@ def run_arm(problem, arm, n_init, n_iter, seed, xi, n_inner_starts):
                                 seed=seed, verbose=False, return_history=True,
                                 xi=xi, inner_solver='multistart',
                                 acq_diagnostics=True)
-    from solvers_botorch import solve_bilevel_logei, solve_blackbox_cei
+    from solvers_botorch import (solve_bilevel_cei, solve_bilevel_logei,
+                                 solve_blackbox_cei, solve_blackbox_logei)
+    if arm == 'bb_logei':
+        return solve_blackbox_logei(problem, n_iterations=n_iter, n_initial=n_init,
+                                    seed=seed)
+    if arm == 'bi_cei':
+        return solve_bilevel_cei(problem, n_iterations=n_iter, n_initial=n_init,
+                                 seed=seed, n_inner_starts=n_inner_starts,
+                                 inner_solver='multistart')
     if arm == 'bb_cei':
         return solve_blackbox_cei(problem, n_iterations=n_iter, n_initial=n_init,
                                   seed=seed)
@@ -156,6 +167,9 @@ def run_job(problem_name, arm, rep, n_init=50, n_iter=200, base_seed=42,
         'n_inner_starts': n_inner_starts, 'git_commit': _git_commit(),
         'versions': _versions(), 'argv': sys.argv,
     }
+    if arm in TORCH_ARMS:
+        import solvers_botorch
+        settings['gp_noise_bounds'] = (solvers_botorch.NOISE_MIN, solvers_botorch.NOISE_MAX)
     payload = {'settings': settings,
                'results': {problem_name: {'problem': problem_name,
                                           'J_optimal': problem.J_optimal,

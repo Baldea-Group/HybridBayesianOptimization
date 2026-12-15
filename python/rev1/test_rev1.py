@@ -54,6 +54,17 @@ def load_existing(problem, n_init=50, xi=0.01, rep=0):
         return pickle.load(f)['results'][problem]
 
 
+# Inner solves are SLSQP runs; across machines/BLAS builds they stop at
+# slightly different iterates, so compare J relative to SLSQP's default
+# stopping tolerance (ftol = 1e-6) rather than bitwise.
+INNER_RTOL = 1e-6
+
+
+def _rel_dy(y_new, y_old):
+    y_new, y_old = np.asarray(y_new, float), np.asarray(y_old, float)
+    return float(np.max(np.abs(y_new - y_old) / np.maximum(1.0, np.abs(y_old))))
+
+
 def regret_of(res, P):
     return compute_regret(res['Y_history'], P.J_optimal, res.get('G_history'),
                           P.maximize)
@@ -85,7 +96,8 @@ def test_diagnostics_and_seeding():
 
 # ---------------------------------------------------------------- 3
 def test_paired_designs():
-    from solvers_botorch import solve_bilevel_logei, solve_blackbox_cei
+    from solvers_botorch import (solve_bilevel_cei, solve_bilevel_logei,
+                                 solve_blackbox_cei, solve_blackbox_logei)
     seed = 42  # rep 0
     for name in ['Small-Feasible-Region', 'Rastrigin', 'Distillation', 'Williams-Otto']:
         P = PROBS[name]
@@ -102,6 +114,10 @@ def test_paired_designs():
         check(f"{name}: BB-cEI initial design == submitted BB-BO",
               np.allclose(r['X_history'], Xbb_ex, rtol=0, atol=1e-12) and
               np.allclose(r['Y_history'], Ybb_ex, rtol=1e-12, atol=1e-12))
+        r = solve_blackbox_logei(P, n_iterations=0, n_initial=50, seed=seed)
+        check(f"{name}: BB-LogEI initial design == submitted BB-BO",
+              np.allclose(r['X_history'], Xbb_ex, rtol=0, atol=1e-12) and
+              np.allclose(r['Y_history'], Ybb_ex, rtol=1e-12, atol=1e-12))
 
         for key, solver in [('bilevel_bo_ei_multistart', 'multistart'),
                             ('bilevel_bo_ei_global', 'global')]:
@@ -110,17 +126,22 @@ def test_paired_designs():
             r = solve_bilevel_bo(P, n_iterations=0, n_initial=50, seed=seed,
                                  n_inner_starts=20, verbose=False,
                                  return_history=True, inner_solver=solver)
-            dy = np.max(np.abs(r['Y_history'] - Ye))
+            dy = _rel_dy(r['Y_history'], Ye)
             check(f"{name}: Bi-BO ({solver}) reproduces submitted initial design",
-                  np.allclose(r['X_bb_history'], Xe, rtol=0, atol=1e-12) and dy < 1e-8,
-                  f"max |dJ| = {dy:.2e}")
+                  np.allclose(r['X_bb_history'], Xe, rtol=0, atol=1e-12) and dy < INNER_RTOL,
+                  f"x_BB exact; max rel |dJ| = {dy:.1e}")
         Xe = ex['bilevel_bo_ei_multistart']['X_bb_history'][0][:50]
         Ye = ex['bilevel_bo_ei_multistart']['Y_history'][0][:50]
         r = solve_bilevel_logei(P, n_iterations=0, n_initial=50, seed=seed)
-        dy = np.max(np.abs(r['Y_history'] - Ye))
+        dy = _rel_dy(r['Y_history'], Ye)
         check(f"{name}: Bi-BO-LogEI initial design == submitted Bi-BO (SLSQP)",
-              np.allclose(r['X_bb_history'], Xe, rtol=0, atol=1e-12) and dy < 1e-8,
-              f"max |dJ| = {dy:.2e}")
+              np.allclose(r['X_bb_history'], Xe, rtol=0, atol=1e-12) and dy < INNER_RTOL,
+              f"x_BB exact; max rel |dJ| = {dy:.1e}")
+        r = solve_bilevel_cei(P, n_iterations=0, n_initial=50, seed=seed)
+        dy = _rel_dy(r['Y_history'], Ye)
+        check(f"{name}: Bi-cEI initial design == submitted Bi-BO (SLSQP)",
+              np.allclose(r['X_bb_history'], Xe, rtol=0, atol=1e-12) and dy < INNER_RTOL,
+              f"x_BB exact; max rel |dJ| = {dy:.1e}")
 
 
 # ---------------------------------------------------------------- 4
@@ -145,12 +166,17 @@ def test_sobol():
 # ---------------------------------------------------------------- 5
 def test_botorch_bookkeeping():
     import torch
-    from solvers_botorch import solve_bilevel_logei, solve_blackbox_cei
+    from solvers_botorch import (solve_bilevel_cei, solve_bilevel_logei,
+                                 solve_blackbox_cei, solve_blackbox_logei)
     torch.set_num_threads(1)
     for name, fn in [('Small-Feasible-Region', solve_blackbox_cei),
                      ('Rastrigin', solve_blackbox_cei),
                      ('Williams-Otto', solve_blackbox_cei),
-                     ('Distillation', solve_bilevel_logei)]:
+                     ('Distillation', solve_bilevel_logei),
+                     ('Small-Feasible-Region', solve_bilevel_cei),
+                     ('Evaporator', solve_bilevel_cei),
+                     ('Rastrigin', solve_bilevel_cei),
+                     ('Batch-Reactor', solve_blackbox_logei)]:
         P = PROBS[name]
         r = fn(P, n_iterations=5, n_initial=10, seed=1)
         reg = regret_of(r, P)
