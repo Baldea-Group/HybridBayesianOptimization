@@ -28,7 +28,7 @@ def _priority(problem, arm):
     """Smaller = earlier. Long jobs first."""
     if problem == 'Williams-Otto' and arm == 'sobol_bh':
         return 0
-    if arm in ('bb_cei', 'bb_ei_diag', 'bi_logei', 'bi_ei_diag'):
+    if arm in ('bb_cei', 'bi_cei', 'bb_logei', 'bb_ei_diag', 'bi_logei', 'bi_ei_diag'):
         return 1
     if arm == 'sobol_bh':
         return 2
@@ -41,19 +41,19 @@ def main():
     p.add_argument('--arms', nargs='+', default=ARMS, choices=ARMS)
     p.add_argument('--problems', nargs='+', default=PROBLEMS)
     p.add_argument('--n_reps', type=int, default=10)
-    p.add_argument('--n_init', type=int, default=50)
+    p.add_argument('--n_init', type=int, nargs='+', default=[50])
     p.add_argument('--n_iter', type=int, default=200)
     p.add_argument('--outdir', default='results_rev1')
     p.add_argument('--cmdfile', default='tacc_rev1_commands.txt')
     a = p.parse_args()
 
     here = Path(__file__).resolve().parent
-    jobs = [(pr, arm, rep) for pr in a.problems for arm in a.arms
-            for rep in range(a.n_reps)]
+    jobs = [(pr, arm, rep, ni) for ni in a.n_init for pr in a.problems
+            for arm in a.arms for rep in range(a.n_reps)]
     jobs.sort(key=lambda j: _priority(j[0], j[1]))
     cmds = [f"python -u run_rev1_job.py --problem {pr} --arm {arm} --rep {rep} "
-            f"--n_init {a.n_init} --n_iter {a.n_iter} --outdir {a.outdir}"
-            for pr, arm, rep in jobs]
+            f"--n_init {ni} --n_iter {a.n_iter} --outdir {a.outdir}"
+            for pr, arm, rep, ni in jobs]
     (here / a.cmdfile).write_text('\n'.join(cmds) + '\n')
     (here / 'logs').mkdir(exist_ok=True)
     (here / a.outdir).mkdir(exist_ok=True)

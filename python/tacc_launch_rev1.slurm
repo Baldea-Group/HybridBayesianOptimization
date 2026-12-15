@@ -18,15 +18,18 @@
 # env are staged there, so 128 concurrent Python processes do not import from
 # Lustre and pylauncher's scratch files stay off $WORK. Each task writes its
 # result straight to results_rev1/ on $WORK when it finishes, and its output
-# to logs/rev1_tasks_<jobid>/<problem>_<arm>_rep<N>.log.
+# to logs/rev1_tasks_<jobid>/<problem>_<arm>_ninit<n>_rep<N>.log.
 # Pack the env once (login node), and again after any change to it:
 #   conda activate bo-botorch
 #   mkdir -p $WORK/local/envpacks && tar -C $CONDA_PREFIX -cf $WORK/local/envpacks/bo-botorch.tar .
 # Other command file (e.g. the pilot):
 #   sbatch --export=ALL,CMDFILE=tacc_rev1_pilot.txt -t 01:30:00 tacc_launch_rev1.slurm
+# Matched-pairs batch (BoTorch arms, results to results_rev1_pairs/):
+#   sbatch --export=ALL,CMDFILE=tacc_rev1_pairs_commands.txt,OUTDIR=results_rev1_pairs -t 03:00:00 tacc_launch_rev1.slurm
 
 CMDFILE=${CMDFILE:-tacc_rev1_commands.txt}
 ENVTAR=${ENVTAR:-$WORK/local/envpacks/bo-botorch.tar}
+OUTDIR=${OUTDIR:-results_rev1}
 
 # Under sbatch, $0 is Slurm's spooled copy of this script; run from the submit dir.
 cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")}"
@@ -40,15 +43,15 @@ echo "commit $BO_GIT_COMMIT  cmdfile $CMDFILE  $(wc -l < "$CMDFILE") jobs"
 
 RUN=/tmp/bo_rev1_$SLURM_JOB_ID
 TASKLOGS=$SRC/logs/rev1_tasks_$SLURM_JOB_ID
-mkdir -p "$RUN/env" "$SRC/results_rev1" "$TASKLOGS"
+mkdir -p "$RUN/env" "$SRC/$OUTDIR" "$TASKLOGS"
 trap 'rm -rf "$RUN"' EXIT
 tar -xf "$ENVTAR" -C "$RUN/env"
 cp ./*.py "$RUN/"
 # Point each command's --outdir at results_rev1/ on $WORK (finished jobs are
 # skipped) and send its output to its own log file.
-awk -v out="$SRC/results_rev1" -v logs="$TASKLOGS" '
+awk -v out="$SRC/$OUTDIR" -v logs="$TASKLOGS" '
     { sub(/--outdir [^ ]+/, "--outdir " out)
-      print $0 " > " logs "/" $5 "_" $7 "_rep" $9 ".log 2>&1" }' \
+      print $0 " > " logs "/" $5 "_" $7 "_ninit" $11 "_rep" $9 ".log 2>&1" }' \
     "$CMDFILE" > "$RUN/$CMDFILE"
 
 cd "$RUN"
@@ -61,4 +64,4 @@ export OPENBLAS_NUM_THREADS=1
 
 module load pylauncher
 python -c "import pylauncher; pylauncher.ClassicLauncher('$CMDFILE', cores=1)"
-echo "$(ls "$SRC"/results_rev1/*.pkl 2>/dev/null | wc -l) result files in $SRC/results_rev1"
+echo "$(ls "$SRC/$OUTDIR"/*.pkl 2>/dev/null | wc -l) result files in $SRC/$OUTDIR"
