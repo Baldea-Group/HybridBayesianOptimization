@@ -27,12 +27,16 @@
 # Matched-pairs batch (BoTorch arms, results to results_rev1_pairs/):
 #   sbatch --export=ALL,CMDFILE=tacc_rev1_pairs_commands.txt,OUTDIR=results_rev1_pairs -t 03:00:00 tacc_launch_rev1.slurm
 # Round 3 (each command carries its own --outdir; do not set OUTDIR):
-#   sbatch --export=ALL,CMDFILE=tacc_rev1_round3_a.txt -t 24:00:00 tacc_launch_rev1.slurm
-#   sbatch --export=ALL,CMDFILE=tacc_rev1_round3_b.txt -t 24:00:00 tacc_launch_rev1.slurm
+#   sbatch --export=ALL,CMDFILE=tacc_rev1_round3_a.txt,FINALIZE=a -t 24:00:00 tacc_launch_rev1.slurm
+#   sbatch --export=ALL,CMDFILE=tacc_rev1_round3_b.txt,FINALIZE=b -t 24:00:00 tacc_launch_rev1.slurm
+# FINALIZE=a|b: when every job of the batch has its result, run the batch's
+# analysis and commit + push its results and reports (tacc_finalize_rev1.sh).
+# Omit it to only run the jobs.
 
 CMDFILE=${CMDFILE:-tacc_rev1_commands.txt}
 ENVTAR=${ENVTAR:-$WORK/local/envpacks/bo-botorch.tar}
 OUTDIR=${OUTDIR:-}   # optional: override every command's --outdir
+FINALIZE=${FINALIZE:-}   # optional: a|b, analyse + commit + push when complete
 
 # Under sbatch, $0 is Slurm's spooled copy of this script; run from the submit dir.
 cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")}"
@@ -73,3 +77,9 @@ python -c "import pylauncher; pylauncher.ClassicLauncher('$CMDFILE', cores=1)"
 for d in $(grep -o -- '--outdir [^ ]*' "$RUN/$CMDFILE" | awk '{print $2}' | sort -u); do
     echo "$(ls "$d"/*.pkl 2>/dev/null | wc -l) result files in $d"
 done
+
+if [ -n "$FINALIZE" ]; then
+    cd "$SRC"
+    unset OMP_NUM_THREADS MKL_NUM_THREADS OPENBLAS_NUM_THREADS
+    bash ./tacc_finalize_rev1.sh "$FINALIZE" "$CMDFILE"
+fi
