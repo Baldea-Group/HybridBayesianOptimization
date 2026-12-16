@@ -70,4 +70,4 @@ for try in 1 2 3; do
         echo "finalize $BATCH: rebase failed -- commit left local, push by hand"; exit 1; }
     [ $try = 3 ] && echo "finalize $BATCH: push failed 3 times -- commit left local, push by hand"
 done
-grep -m3 -i 'summary\|headline' rev1/profiles.md rev1/round3.md 2>/dev/null
+grep -m3 -i 'summary\|headline' rev1/profiles.md rev1/round3.md 2>/dev/null || true

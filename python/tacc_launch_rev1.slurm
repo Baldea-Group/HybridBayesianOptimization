@@ -32,11 +32,20 @@
 # FINALIZE=a|b: when every job of the batch has its result, run the batch's
 # analysis and commit + push its results and reports (tacc_finalize_rev1.sh).
 # Omit it to only run the jobs.
+# Rerun of batch B's missing runs, split over 8 single-node jobs (the env is
+# staged on the first node's /tmp, so one job = one node); each finalize checks
+# the full batch list, so the last job to finish commits and pushes:
+#   for i in 0 1 2 3 4 5 6 7; do sbatch --export=ALL,CMDFILE=tacc_rev1_round3_b_missing_p$i.txt,FINALIZE=b,FINALIZE_CMDFILE=tacc_rev1_round3_b.txt,CORES_PER_TASK=8 -t 48:00:00 tacc_launch_rev1.slurm; done
 
 CMDFILE=${CMDFILE:-tacc_rev1_commands.txt}
 ENVTAR=${ENVTAR:-$WORK/local/envpacks/bo-botorch.tar}
 OUTDIR=${OUTDIR:-}   # optional: override every command's --outdir
 FINALIZE=${FINALIZE:-}   # optional: a|b, analyse + commit + push when complete
+FINALIZE_CMDFILE=${FINALIZE_CMDFILE:-$CMDFILE}   # full batch list finalize checks
+# Cores reserved per task: 128/CORES_PER_TASK tasks run at once. Use 8 (16 at
+# once) for the 1,000-evaluation batch B: 128 at once ran out of memory, and
+# 32 at once was on track to (memory still rising after 15 min).
+CORES_PER_TASK=${CORES_PER_TASK:-1}
 
 # Under sbatch, $0 is Slurm's spooled copy of this script; run from the submit dir.
 cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")}"
@@ -73,7 +82,7 @@ export MKL_NUM_THREADS=1
 export OPENBLAS_NUM_THREADS=1
 
 module load pylauncher
-python -c "import pylauncher; pylauncher.ClassicLauncher('$CMDFILE', cores=1)"
+python -c "import pylauncher; pylauncher.ClassicLauncher('$CMDFILE', cores=$CORES_PER_TASK)"
 for d in $(grep -o -- '--outdir [^ ]*' "$RUN/$CMDFILE" | awk '{print $2}' | sort -u); do
     echo "$(ls "$d"/*.pkl 2>/dev/null | wc -l) result files in $d"
 done
@@ -81,5 +90,5 @@ done
 if [ -n "$FINALIZE" ]; then
     cd "$SRC"
     unset OMP_NUM_THREADS MKL_NUM_THREADS OPENBLAS_NUM_THREADS
-    bash ./tacc_finalize_rev1.sh "$FINALIZE" "$CMDFILE"
+    bash ./tacc_finalize_rev1.sh "$FINALIZE" "$FINALIZE_CMDFILE"
 fi

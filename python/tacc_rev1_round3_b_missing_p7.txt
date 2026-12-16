@@ -1,0 +1,142 @@
+python -u run_rev1_job.py --problem Williams-Otto --arm bb_ei_diag --rep 3 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Williams-Otto --arm bb_ei_diag --rep 7 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Small-Feasible-Region --arm bb_ei_diag --rep 2 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Small-Feasible-Region-2 --arm bb_ei_diag --rep 0 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Small-Feasible-Region-2 --arm bb_ei_diag --rep 8 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Rastrigin --arm bb_ei_diag --rep 6 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Rastrigin --arm bb_cei --rep 9 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Toy-Hydrology --arm bb_ei_diag --rep 1 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Toy-Hydrology --arm bb_cei --rep 2 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Toy-Hydrology --arm bb_cei --rep 4 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Toy-Hydrology --arm bb_logei --rep 5 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Toy-Hydrology --arm bb_cei --rep 7 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Toy-Hydrology --arm bb_cei --rep 9 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Rosen-Suzuki --arm bb_logei --rep 0 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Rosen-Suzuki --arm bb_logei --rep 2 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Rosen-Suzuki --arm bb_ei_diag --rep 4 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Rosen-Suzuki --arm bb_logei --rep 5 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Rosen-Suzuki --arm bb_logei --rep 7 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Rosen-Suzuki --arm bb_ei_diag --rep 9 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem CSTR --arm bb_cei --rep 0 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem CSTR --arm bb_cei --rep 2 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem CSTR --arm bb_logei --rep 3 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem CSTR --arm bb_logei --rep 5 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem CSTR --arm bb_ei_diag --rep 8 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Heat-Exchanger --arm bb_cei --rep 0 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Heat-Exchanger --arm bb_logei --rep 2 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Heat-Exchanger --arm bb_logei --rep 4 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Heat-Exchanger --arm bb_ei_diag --rep 6 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Heat-Exchanger --arm bb_cei --rep 7 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Heat-Exchanger --arm bb_cei --rep 9 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem PSA --arm bb_logei --rep 0 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem PSA --arm bb_logei --rep 2 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem PSA --arm bb_ei_diag --rep 4 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem PSA --arm bb_cei --rep 5 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem PSA --arm bb_cei --rep 7 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem PSA --arm bb_logei --rep 8 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Batch-Reactor --arm bb_cei --rep 0 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Batch-Reactor --arm bb_cei --rep 2 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Batch-Reactor --arm bb_logei --rep 3 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Batch-Reactor --arm bb_logei --rep 5 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Batch-Reactor --arm bb_ei_diag --rep 7 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Batch-Reactor --arm bb_cei --rep 8 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Distillation --arm bb_cei --rep 0 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Distillation --arm bb_logei --rep 1 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Distillation --arm bb_logei --rep 3 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Distillation --arm bb_ei_diag --rep 5 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Distillation --arm bb_cei --rep 6 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Distillation --arm bb_cei --rep 8 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Distillation --arm bb_logei --rep 9 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Evaporator --arm bb_logei --rep 1 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Evaporator --arm bb_ei_diag --rep 3 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Evaporator --arm bb_cei --rep 4 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Evaporator --arm bb_cei --rep 6 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Evaporator --arm bb_logei --rep 7 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Evaporator --arm bb_logei --rep 9 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Membrane --arm bb_ei_diag --rep 1 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Membrane --arm bb_cei --rep 2 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Membrane --arm bb_cei --rep 4 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Membrane --arm bb_logei --rep 5 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Membrane --arm bb_logei --rep 7 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Membrane --arm bb_ei_diag --rep 9 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Williams-Otto --arm bi_cei --rep 0 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Williams-Otto --arm bi_cei --rep 2 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Williams-Otto --arm bi_logei --rep 3 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Williams-Otto --arm bi_logei --rep 5 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Williams-Otto --arm bi_ei_diag --rep 7 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Williams-Otto --arm bi_cei --rep 8 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Small-Feasible-Region --arm bi_cei --rep 0 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Small-Feasible-Region --arm bi_logei --rep 1 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Small-Feasible-Region --arm bi_logei --rep 3 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Small-Feasible-Region --arm bi_ei_diag --rep 5 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Small-Feasible-Region --arm bi_cei --rep 6 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Small-Feasible-Region --arm bi_cei --rep 8 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Small-Feasible-Region --arm bi_logei --rep 9 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Small-Feasible-Region-2 --arm bi_logei --rep 1 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Small-Feasible-Region-2 --arm bi_ei_diag --rep 3 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Small-Feasible-Region-2 --arm bi_cei --rep 4 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Small-Feasible-Region-2 --arm bi_cei --rep 6 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Small-Feasible-Region-2 --arm bi_logei --rep 7 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Small-Feasible-Region-2 --arm bi_logei --rep 9 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Rastrigin --arm bi_ei_diag --rep 1 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Rastrigin --arm bi_cei --rep 2 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Rastrigin --arm bi_cei --rep 4 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Rastrigin --arm bi_logei --rep 5 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Rastrigin --arm bi_logei --rep 7 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Rastrigin --arm bi_ei_diag --rep 9 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Toy-Hydrology --arm bi_cei --rep 0 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Toy-Hydrology --arm bi_cei --rep 2 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Toy-Hydrology --arm bi_logei --rep 3 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Toy-Hydrology --arm bi_logei --rep 5 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Toy-Hydrology --arm bi_ei_diag --rep 7 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Toy-Hydrology --arm bi_cei --rep 8 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Rosen-Suzuki --arm bi_cei --rep 0 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Rosen-Suzuki --arm bi_logei --rep 1 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Rosen-Suzuki --arm bi_logei --rep 3 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Rosen-Suzuki --arm bi_ei_diag --rep 5 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Rosen-Suzuki --arm bi_cei --rep 6 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Rosen-Suzuki --arm bi_cei --rep 8 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Rosen-Suzuki --arm bi_logei --rep 9 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem CSTR --arm bi_logei --rep 1 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem CSTR --arm bi_ei_diag --rep 3 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem CSTR --arm bi_cei --rep 4 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem CSTR --arm bi_cei --rep 6 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem CSTR --arm bi_logei --rep 7 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem CSTR --arm bi_logei --rep 9 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Heat-Exchanger --arm bi_ei_diag --rep 1 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Heat-Exchanger --arm bi_cei --rep 2 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Heat-Exchanger --arm bi_cei --rep 4 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Heat-Exchanger --arm bi_logei --rep 5 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Heat-Exchanger --arm bi_logei --rep 7 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Heat-Exchanger --arm bi_ei_diag --rep 9 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem PSA --arm bi_cei --rep 0 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem PSA --arm bi_cei --rep 2 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem PSA --arm bi_logei --rep 3 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem PSA --arm bi_logei --rep 5 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem PSA --arm bi_ei_diag --rep 7 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem PSA --arm bi_cei --rep 8 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Batch-Reactor --arm bi_cei --rep 0 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Batch-Reactor --arm bi_logei --rep 1 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Batch-Reactor --arm bi_logei --rep 3 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Batch-Reactor --arm bi_ei_diag --rep 5 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Batch-Reactor --arm bi_cei --rep 6 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Batch-Reactor --arm bi_cei --rep 8 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Batch-Reactor --arm bi_logei --rep 9 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Distillation --arm bi_logei --rep 1 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Distillation --arm bi_ei_diag --rep 3 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Distillation --arm bi_cei --rep 4 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Distillation --arm bi_cei --rep 6 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Distillation --arm bi_logei --rep 7 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Distillation --arm bi_logei --rep 9 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Evaporator --arm bi_ei_diag --rep 1 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Evaporator --arm bi_cei --rep 2 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Evaporator --arm bi_cei --rep 4 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Evaporator --arm bi_logei --rep 5 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Evaporator --arm bi_logei --rep 7 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Evaporator --arm bi_ei_diag --rep 9 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Membrane --arm bi_cei --rep 0 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Membrane --arm bi_cei --rep 2 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Membrane --arm bi_logei --rep 3 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
+python -u run_rev1_job.py --problem Membrane --arm bi_logei --rep 5 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Membrane --arm bi_ei_diag --rep 7 --n_init 5 --n_iter 995 --outdir results_rev1_long
+python -u run_rev1_job.py --problem Membrane --arm bi_cei --rep 8 --n_init 5 --n_iter 995 --outdir results_rev1_long_nf8 --noise_min 1e-08
