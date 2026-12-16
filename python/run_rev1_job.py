@@ -16,6 +16,13 @@ per-method fields as run_single_job.py ('regrets', 'best_Js', 'n_fbb_evals',
 'wall_times', 'iter_times', histories) plus 'G_history', run settings,
 package versions and the git commit. Existing files are skipped unless --force.
 
+Round-3 options (BoTorch arms only): --noise_min sets the lower bound of the
+GP likelihood noise (default solvers_botorch.NOISE_MIN = 1e-4); --num_restarts
+and --raw_samples set the optimize_acqf effort (default 10 / 512). Jobs that
+differ only in these options must use different --outdir (the file name does
+not encode them). Problems: the 13 benchmark problems of functions.py plus the
+dimension-scaling family Scalable-WB<n> of scaling_problems.py.
+
 Unlike run_single_job.py, every job seeds numpy's global RNG (used by
 scikit-learn's GP hyperparameter restarts) and torch, so jobs are reproducible.
 """
@@ -80,8 +87,21 @@ def _versions() -> dict:
     return v
 
 
-def run_arm(problem, arm, n_init, n_iter, seed, xi, n_inner_starts):
+def _problem(name):
+    if name.startswith('Scalable-WB'):
+        from scaling_problems import get_scaling_problems
+        problems = get_scaling_problems()
+    else:
+        problems = get_all_problems()
+    if name not in problems:
+        raise ValueError(f"Unknown problem {name}; available: {list(problems)}")
+    return problems[name]
+
+
+def run_arm(problem, arm, n_init, n_iter, seed, xi, n_inner_starts, num_restarts=10,
+            raw_samples=512):
     """Dispatch one arm. Returns the solver's result dict."""
+    bkw = dict(num_restarts=num_restarts, raw_samples=raw_samples)
     if arm == 'sobol_slsqp':
         return solve_bilevel_sobol(problem, n_eval=n_init + n_iter, seed=seed,
                                    inner_solver='multistart',
@@ -103,23 +123,24 @@ def run_arm(problem, arm, n_init, n_iter, seed, xi, n_inner_starts):
                                  solve_blackbox_cei, solve_blackbox_logei)
     if arm == 'bb_logei':
         return solve_blackbox_logei(problem, n_iterations=n_iter, n_initial=n_init,
-                                    seed=seed)
+                                    seed=seed, **bkw)
     if arm == 'bi_cei':
         return solve_bilevel_cei(problem, n_iterations=n_iter, n_initial=n_init,
                                  seed=seed, n_inner_starts=n_inner_starts,
-                                 inner_solver='multistart')
+                                 inner_solver='multistart', **bkw)
     if arm == 'bb_cei':
         return solve_blackbox_cei(problem, n_iterations=n_iter, n_initial=n_init,
-                                  seed=seed)
+                                  seed=seed, **bkw)
     if arm == 'bi_logei':
         return solve_bilevel_logei(problem, n_iterations=n_iter, n_initial=n_init,
                                    seed=seed, n_inner_starts=n_inner_starts,
-                                   inner_solver='multistart')
+                                   inner_solver='multistart', **bkw)
     raise ValueError(f"Unknown arm {arm}; choose from {ARMS}")
 
 
 def run_job(problem_name, arm, rep, n_init=50, n_iter=200, base_seed=42,
-            xi=0.01, n_inner_starts=20, outdir='results_rev1', force=False):
+            xi=0.01, n_inner_starts=20, outdir='results_rev1', force=False,
+            noise_min=None, num_restarts=10, raw_samples=512):
     out = Path(outdir)
     fname = out / f"{problem_name}_{arm}_ninit{n_init}_it{rep}.pkl"
     if fname.exists() and not force:
@@ -132,16 +153,17 @@ def run_job(problem_name, arm, rep, n_init=50, n_iter=200, base_seed=42,
         import torch
         torch.manual_seed(seed)
         torch.set_num_threads(1)
+        import solvers_botorch
+        if noise_min is not None:
+            solvers_botorch.NOISE_MIN = float(noise_min)
 
-    problems = get_all_problems()
-    if problem_name not in problems:
-        raise ValueError(f"Unknown problem {problem_name}; available: {list(problems)}")
-    problem = problems[problem_name]
+    problem = _problem(problem_name)
 
     print(f"problem={problem_name} arm={arm} rep={rep} seed={seed} "
           f"n_init={n_init} n_iter={n_iter}", flush=True)
     t0 = time.perf_counter()
-    res = run_arm(problem, arm, n_init, n_iter, seed, xi, n_inner_starts)
+    res = run_arm(problem, arm, n_init, n_iter, seed, xi, n_inner_starts, num_restarts,
+                  raw_samples)
     wall = time.perf_counter() - t0
 
     G = res.get('G_history')
@@ -170,6 +192,7 @@ def run_job(problem_name, arm, rep, n_init=50, n_iter=200, base_seed=42,
     if arm in TORCH_ARMS:
         import solvers_botorch
         settings['gp_noise_bounds'] = (solvers_botorch.NOISE_MIN, solvers_botorch.NOISE_MAX)
+        settings['acq_optimizer'] = {'num_restarts': num_restarts, 'raw_samples': raw_samples}
     payload = {'settings': settings,
                'results': {problem_name: {'problem': problem_name,
                                           'J_optimal': problem.J_optimal,
@@ -195,6 +218,10 @@ if __name__ == '__main__':
     p.add_argument('--n_inner_starts', type=int, default=20)
     p.add_argument('--outdir', default='results_rev1')
     p.add_argument('--force', action='store_true')
+    p.add_argument('--noise_min', type=float, default=None,
+                   help='BoTorch arms: lower bound of the GP noise (default 1e-4)')
+    p.add_argument('--num_restarts', type=int, default=10, help='BoTorch arms: optimize_acqf restarts')
+    p.add_argument('--raw_samples', type=int, default=512, help='BoTorch arms: optimize_acqf raw samples')
     a = p.parse_args()
     run_job(a.problem, a.arm, a.rep, a.n_init, a.n_iter, a.seed, a.xi,
-            a.n_inner_starts, a.outdir, a.force)
+            a.n_inner_starts, a.outdir, a.force, a.noise_min, a.num_restarts, a.raw_samples)

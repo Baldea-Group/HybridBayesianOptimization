@@ -26,10 +26,13 @@
 #   sbatch --export=ALL,CMDFILE=tacc_rev1_pilot.txt -t 01:30:00 tacc_launch_rev1.slurm
 # Matched-pairs batch (BoTorch arms, results to results_rev1_pairs/):
 #   sbatch --export=ALL,CMDFILE=tacc_rev1_pairs_commands.txt,OUTDIR=results_rev1_pairs -t 03:00:00 tacc_launch_rev1.slurm
+# Round 3 (each command carries its own --outdir; do not set OUTDIR):
+#   sbatch --export=ALL,CMDFILE=tacc_rev1_round3_a.txt -t 24:00:00 tacc_launch_rev1.slurm
+#   sbatch --export=ALL,CMDFILE=tacc_rev1_round3_b.txt -t 24:00:00 tacc_launch_rev1.slurm
 
 CMDFILE=${CMDFILE:-tacc_rev1_commands.txt}
 ENVTAR=${ENVTAR:-$WORK/local/envpacks/bo-botorch.tar}
-OUTDIR=${OUTDIR:-results_rev1}
+OUTDIR=${OUTDIR:-}   # optional: override every command's --outdir
 
 # Under sbatch, $0 is Slurm's spooled copy of this script; run from the submit dir.
 cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")}"
@@ -43,16 +46,19 @@ echo "commit $BO_GIT_COMMIT  cmdfile $CMDFILE  $(wc -l < "$CMDFILE") jobs"
 
 RUN=/tmp/bo_rev1_$SLURM_JOB_ID
 TASKLOGS=$SRC/logs/rev1_tasks_$SLURM_JOB_ID
-mkdir -p "$RUN/env" "$SRC/$OUTDIR" "$TASKLOGS"
+mkdir -p "$RUN/env" "$TASKLOGS"
 trap 'rm -rf "$RUN"' EXIT
 tar -xf "$ENVTAR" -C "$RUN/env"
 cp ./*.py "$RUN/"
-# Point each command's --outdir at results_rev1/ on $WORK (finished jobs are
-# skipped) and send its output to its own log file.
-awk -v out="$SRC/$OUTDIR" -v logs="$TASKLOGS" '
-    { sub(/--outdir [^ ]+/, "--outdir " out)
-      print $0 " > " logs "/" $5 "_" $7 "_ninit" $11 "_rep" $9 ".log 2>&1" }' \
-    "$CMDFILE" > "$RUN/$CMDFILE"
+# Point each command's --outdir at the same folder on $WORK (or at $OUTDIR if
+# set); finished jobs are skipped. Each task logs to its own file, named by
+# output folder, problem, arm, n_init and rep.
+awk -v src="$SRC" -v over="$OUTDIR" -v logs="$TASKLOGS" '
+    { match($0, /--outdir [^ ]+/); od = substr($0, RSTART + 9, RLENGTH - 9)
+      if (over != "") od = over
+      sub(/--outdir [^ ]+/, "--outdir " src "/" od)
+      tag = od; gsub("/", "_", tag)
+      print $0 " > " logs "/" tag "_" $5 "_" $7 "_ninit" $11 "_rep" $9 ".log 2>&1" }'     "$CMDFILE" > "$RUN/$CMDFILE"
 
 cd "$RUN"
 export PATH="$RUN/env/bin:$PATH"
@@ -64,4 +70,6 @@ export OPENBLAS_NUM_THREADS=1
 
 module load pylauncher
 python -c "import pylauncher; pylauncher.ClassicLauncher('$CMDFILE', cores=1)"
-echo "$(ls "$SRC/$OUTDIR"/*.pkl 2>/dev/null | wc -l) result files in $SRC/$OUTDIR"
+for d in $(grep -o -- '--outdir [^ ]*' "$RUN/$CMDFILE" | awk '{print $2}' | sort -u); do
+    echo "$(ls "$d"/*.pkl 2>/dev/null | wc -l) result files in $d"
+done
