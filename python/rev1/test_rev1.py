@@ -191,6 +191,30 @@ def test_botorch_bookkeeping():
                   'random' not in r['acq_type'])
 
 
+# ---------------------------------------------------------------- 7
+def test_scaling_family():
+    """Scalable-WB<n>: verified optimum, analytic inner problem, n-independent outer problem."""
+    from scaling_problems import _jstar_bb, get_scaling_problems
+    from solvers import solve_multistart_slsqp
+    probs = get_scaling_problems()
+    rng = np.random.default_rng(0)
+    xs = [rng.uniform([-5, 0], [10, 15]) for _ in range(10)]
+    ref = None
+    for name, P in probs.items():
+        y = P.fbb(P.x_bb_optimal)
+        check(f"{name}: J(x*) == J* and constraint active",
+              np.isclose(P.J(P.x_wb_optimal, y), P.J_optimal, atol=1e-12) and
+              abs(P.g(P.x_wb_optimal, y)[0]) < 1e-12)
+        vals = np.array([P.evaluate_bilevel(x, n_starts=5, rng=rng, inner_solver='multistart') for x in xs])
+        check(f"{name}: inner solver == analytic J*(x_BB)",
+              np.allclose(vals, [_jstar_bb(x) for x in xs], atol=1e-9))
+        ref = vals if ref is None else ref
+        check(f"{name}: outer problem identical to Scalable-WB1", np.allclose(vals, ref, atol=1e-9))
+    r = solve_multistart_slsqp(probs['Scalable-WB4'], n_starts=50, seed=1, verbose=False)
+    check("Scalable-WB4: full-space multistart NLP reaches J*",
+          abs(r['best_J'] - probs['Scalable-WB4'].J_optimal) < 1e-6)
+
+
 # ---------------------------------------------------------------- 6
 def test_runner():
     from run_rev1_job import ARMS, run_job
@@ -214,5 +238,6 @@ if __name__ == '__main__':
     test_paired_designs()
     test_botorch_bookkeeping()
     test_runner()
+    test_scaling_family()
     print(f"\n{len(FAILED)} failed" + (f": {FAILED}" if FAILED else ''))
     sys.exit(1 if FAILED else 0)
