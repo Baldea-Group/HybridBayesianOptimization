@@ -35,10 +35,64 @@ Evaluations to relative regret <= tau (T1 EI+penalty (sklearn), test seeds, 'glo
 
 ## T2 LogEI+penalty (BoTorch)
 
-- not available yet: 0 of 780 result files in results_rev1_pairs/.
+Final regret, full-space / bilevel mean (> 1: bilevel better), test seeds. With 5 test seeds the smallest exact two-sided Wilcoxon p is 0.0625, so per-problem significance tests use all 10 seeds at the default config (rev1/evaluate_rev1.py).
+
+- default (configs: full 50, bilevel 50): bilevel better on 13/13 (sign p = 0.000244), gmean ratio 2.18e+03x; per problem SFR-1 27, SFR-2 6.8e+02, Rast 3.1e+03, Hydro 5.2, R-S 32, CSTR 91, HEN 5.2e+12, PSA 8.5, Batch 4.9e+04, Distill 2.7e+05, Evap 2.6e+02, Memb 15, W-O 1.2e+04.
+- global (configs: full 5, bilevel 25): bilevel better on 13/13 (sign p = 0.000244), gmean ratio 1.56e+03x; per problem SFR-1 4.2, SFR-2 2.2, Rast 4.2e+02, Hydro 9.4, R-S 19, CSTR 4.2e+02, HEN 2.9e+13, PSA 19, Batch 1.1e+05, Distill 5.2e+05, Evap 50, Memb 10, W-O 7.2e+04.
+- per-prob: bilevel better on 13/13 (sign p = 0.000244), gmean ratio 2.17e+03x; per problem SFR-1 4.4, SFR-2 6.8e+02, Rast 2.1e+03, Hydro 2.6, R-S 27, CSTR 1.4e+04, HEN 2.9e+13, PSA 4.4, Batch 5.9e+03, Distill 5.5e+05, Evap 63, Memb 3.8, W-O 3.8e+04.
+
+Evaluations to relative regret <= tau (T2 LogEI+penalty (BoTorch), test seeds, 'global' configs; median over 5 seeds, '>B' = not reached within the budget B; in brackets: seeds reaching it):
+
+| Problem | tau=0.1 full | tau=0.1 bilevel | tau=0.01 full | tau=0.01 bilevel | tau=0.001 full | tau=0.001 bilevel | tau=0.0001 full | tau=0.0001 bilevel |
+|---|---|---|---|---|---|---|---|---|
+| Small-Feasible-Region | 23 | 27 | >205 [2] | 111 [4] | >205 [0] | >225 [2] | >205 [0] | >225 [0] |
+| Small-Feasible-Region-2 | 35 | 11 | >205 [1] | 28 [3] | >205 [0] | 83 [3] | >205 [0] | 89 [3] |
+| Rastrigin | >205 [0] | 39 | >205 [0] | 163 [3] | >205 [0] | >225 [2] | >205 [0] | >225 [1] |
+| Toy-Hydrology | 62 | 4 | >205 [2] | 16 | >205 [0] | >225 [2] | >205 [0] | >225 [1] |
+| Rosen-Suzuki | 186 [3] | 13 | >205 [0] | 67 [4] | >205 [0] | >225 [2] | >205 [0] | >225 [0] |
+| CSTR | 10 | 2 | 42 | 26 | 80 | 26 | >205 [2] | 29 |
+| Heat-Exchanger | 17 | 1 | 18 | 1 | 20 | 1 | 98 [4] | 1 |
+| PSA | 69 | 13 | >205 [1] | 48 | >205 [0] | 169 [3] | >205 [0] | >225 [1] |
+| Batch-Reactor | 48 | 26 | >205 [1] | 32 | >205 [0] | 44 | >205 [0] | 62 |
+| Distillation | >205 [0] | 4 | >205 [0] | 26 | >205 [0] | 28 | >205 [0] | 33 |
+| Evaporator | >205 [0] | 33 | >205 [0] | 87 [4] | >205 [0] | >225 [2] | >205 [0] | >225 [0] |
+| Membrane | 28 | 1 | 28 | 1 | 28 | 1 | 98 [3] | 6 |
+| Williams-Otto | >205 [0] | 2 | >205 [0] | 26 | >205 [0] | 26 | >205 [0] | 26 |
+- tau=0.1: runs solved within the budget: full 66%, bilevel 100%; among runs both solve (43), median speedup full/bilevel 7x.
+- tau=0.01: runs solved within the budget: full 34%, bilevel 89%; among runs both solve (21), median speedup full/bilevel 7x.
+- tau=0.001: runs solved within the budget: full 23%, bilevel 71%; among runs both solve (15), median speedup full/bilevel 7x.
+- tau=0.0001: runs solved within the budget: full 14%, bilevel 55%; among runs both solve (9), median speedup full/bilevel 20.2x.
+
 
 ## T3 LogCEI, constraint GPs (BoTorch)
 
-- not available yet: 0 of 780 result files in results_rev1_pairs/.
+Final regret, full-space / bilevel mean (> 1: bilevel better), test seeds. With 5 test seeds the smallest exact two-sided Wilcoxon p is 0.0625, so per-problem significance tests use all 10 seeds at the default config (rev1/evaluate_rev1.py).
 
-Data profiles: `rev1/figures/data_profiles.pdf` (1 technique(s)).
+- default (configs: full 50, bilevel 50): bilevel better on 9/13 (sign p = 0.267), gmean ratio 69x; per problem SFR-1 0.76, SFR-2 5.5e+02, Rast 3.1e+03, Hydro 0.025, R-S 0.36, CSTR 6.6, HEN 2.1e+10, PSA 0.7, Batch 2.4e+02, Distill 8e+02, Evap 1.1, Memb 1.5e+02, W-O 21.
+- global (configs: full 50, bilevel 5): bilevel better on 11/13 (sign p = 0.0225), gmean ratio 16.7x; per problem SFR-1 6.4, SFR-2 0.4, Rast 1.8e+03, Hydro 3.9, R-S 0.56, CSTR 59, HEN 7, PSA 10, Batch 12, Distill 3.2e+02, Evap 65, Memb 15, W-O 51.
+- per-prob: bilevel better on 12/13 (sign p = 0.00342), gmean ratio 27.4x; per problem SFR-1 1.2, SFR-2 5.5e+02, Rast 2.1e+03, Hydro 2.8, R-S 0.44, CSTR 6.6, HEN 26, PSA 7.5, Batch 1.8e+03, Distill 69, Evap 65, Memb 5.3, W-O 51.
+
+Evaluations to relative regret <= tau (T3 LogCEI, constraint GPs (BoTorch), test seeds, 'global' configs; median over 5 seeds, '>B' = not reached within the budget B; in brackets: seeds reaching it):
+
+| Problem | tau=0.1 full | tau=0.1 bilevel | tau=0.01 full | tau=0.01 bilevel | tau=0.001 full | tau=0.001 bilevel | tau=0.0001 full | tau=0.0001 bilevel |
+|---|---|---|---|---|---|---|---|---|
+| Small-Feasible-Region | 52 | 7 | 54 | 11 | 62 [4] | 14 | >250 [0] | 78 [3] |
+| Small-Feasible-Region-2 | 51 | 6 | 167 [3] | >205 [0] | >250 [2] | >205 [0] | >250 [1] | >205 [0] |
+| Rastrigin | >250 [0] | 56 | >250 [0] | 56 [4] | >250 [0] | 132 [4] | >250 [0] | >205 [2] |
+| Toy-Hydrology | 51 | 2 | 53 | 13 | 59 | 18 | 100 [3] | 21 [4] |
+| Rosen-Suzuki | 51 | 7 | 52 | 15 | 62 | 24 [4] | >250 [0] | >205 [1] |
+| CSTR | 47 | 2 | 55 | 8 | 104 | 11 | 153 [4] | 15 |
+| Heat-Exchanger | 51 | 1 | 51 | 1 | 51 | 1 | 51 | 1 |
+| PSA | 72 | 5 | 86 | 8 | >250 [0] | 12 | >250 [0] | 15 [3] |
+| Batch-Reactor | 52 | 7 | 76 | 11 | 117 | 15 | >250 [1] | 15 |
+| Distillation | 51 | 5 | 57 | 9 | 218 [3] | 11 | >250 [0] | 18 |
+| Evaporator | 52 | 7 | 57 | 19 | 73 [4] | 50 | >250 [1] | 58 |
+| Membrane | 51 | 1 | 51 | 1 | 51 | 1 | >250 [1] | 8 |
+| Williams-Otto | 58 | 6 | 68 | 8 | 101 | 9 | >250 [2] | 18 |
+- tau=0.1: runs solved within the budget: full 92%, bilevel 100%; among runs both solve (60), median speedup full/bilevel 9.25x.
+- tau=0.01: runs solved within the budget: full 89%, bilevel 91%; among runs both solve (55), median speedup full/bilevel 6.75x.
+- tau=0.001: runs solved within the budget: full 74%, bilevel 89%; among runs both solve (45), median speedup full/bilevel 8.44x.
+- tau=0.0001: runs solved within the budget: full 28%, bilevel 74%; among runs both solve (16), median speedup full/bilevel 8.25x.
+
+
+Data profiles: `rev1/figures/data_profiles.pdf` (3 technique(s)).
