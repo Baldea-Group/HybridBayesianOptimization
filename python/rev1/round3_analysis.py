@@ -94,10 +94,17 @@ def long_budget(out):
         folder = 'results_rev1_long' + sfx
         cf, mf = curves(folder, PROBLEMS, bb, 5)
         cb, mb = curves(folder, PROBLEMS, bi, 5)
-        if mf or mb:
+        keep = [k for k in cf if cf[k] is not None and cb[k] is not None]
+        if len(keep) < 0.95 * len(cf):  # allow a few runs still in progress
             out.append(f"- {tag}: {2 * 130 - mf - mb} of 260 files in {folder}/; skipped.")
             continue
-        B = len(cf[(PROBLEMS[0], 0)])
+        gap = [k for k in cf if k not in keep]
+        cf, cb = {k: cf[k] for k in keep}, {k: cb[k] for k in keep}
+        reps_of = {p: [r for (q, r) in keep if q == p] for p in PROBLEMS}
+        B = len(cf[keep[0]])
+        if gap:
+            out.append(f"- {tag}: left out (problem, seed) without both runs: "
+                       + ', '.join(f"{SHORT[p]} rep {r}" for p, r in gap))
         out.append(f"\n### {tag}\n")
         out.append("| tau | full solved | bilevel solved | median evals full / bilevel (both solve) | "
                    "median speedup (both solve) | bilevel solves, full does not |")
@@ -115,10 +122,10 @@ def long_budget(out):
         out.append("| " + " | ".join(SHORT[p] for p in PROBLEMS) + " |")
         out.append("|" + "---|" * len(PROBLEMS))
         out.append("| " + " | ".join(
-            f"{fmt(np.median([evals_to(cf[(p, r)], p, 1e-3) for r in REPS]), B)} / "
-            f"{fmt(np.median([evals_to(cb[(p, r)], p, 1e-3) for r in REPS]), B)}" for p in PROBLEMS) + " |")
-        rat = [max(np.mean([cf[(p, r)][-1] for r in REPS]), 1e-15) /
-               max(np.mean([cb[(p, r)][-1] for r in REPS]), 1e-15) for p in PROBLEMS]
+            f"{fmt(np.median([evals_to(cf[(p, r)], p, 1e-3) for r in reps_of[p]]), B)} / "
+            f"{fmt(np.median([evals_to(cb[(p, r)], p, 1e-3) for r in reps_of[p]]), B)}" for p in PROBLEMS) + " |")
+        rat = [max(np.mean([cf[(p, r)][-1] for r in reps_of[p]]), 1e-15) /
+               max(np.mean([cb[(p, r)][-1] for r in reps_of[p]]), 1e-15) for p in PROBLEMS]
         out.append(f"\n- Final regret at {B} evaluations, full / bilevel: bilevel better on "
                    f"{sum(x > 1 for x in rat)}/13, gmean {gmean(rat):.3g}x.")
         done.append((tag, cf, cb, B))
