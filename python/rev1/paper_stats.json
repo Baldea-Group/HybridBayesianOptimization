@@ -779,49 +779,47 @@
   "T1, long budget": {
    "by_tau": {
     "0.1": {
-     "solved_full": 0.689922480620155,
-     "solved_bi": 0.9922480620155039,
+     "solved_full": 0.6923076923076923,
+     "solved_bi": 0.9923076923076923,
      "median_full": 70.0,
-     "median_bi": 5.0,
-     "median_ratio": 13.666666666666666,
-     "bi_only": 0.3023255813953488,
-     "n": 129,
-     "n_both": 89
+     "median_bi": 4.5,
+     "median_ratio": 13.833333333333332,
+     "bi_only": 0.3,
+     "n": 130,
+     "n_both": 90
     },
     "0.01": {
-     "solved_full": 0.31007751937984496,
-     "solved_bi": 0.9767441860465116,
+     "solved_full": 0.3076923076923077,
+     "solved_bi": 0.9769230769230769,
      "median_full": 122.0,
      "median_bi": 14.0,
      "median_ratio": 6.94962962962963,
-     "bi_only": 0.6666666666666666,
-     "n": 129,
+     "bi_only": 0.6692307692307692,
+     "n": 130,
      "n_both": 40
     },
     "0.001": {
-     "solved_full": 0.13953488372093023,
-     "solved_bi": 0.9069767441860465,
+     "solved_full": 0.13846153846153847,
+     "solved_bi": 0.9076923076923077,
      "median_full": 331.0,
      "median_bi": 37.0,
      "median_ratio": 9.176470588235293,
-     "bi_only": 0.7751937984496124,
-     "n": 129,
+     "bi_only": 0.7769230769230769,
+     "n": 130,
      "n_both": 17
     },
     "0.0001": {
-     "solved_full": 0.046511627906976744,
-     "solved_bi": 0.7596899224806202,
+     "solved_full": 0.046153846153846156,
+     "solved_bi": 0.7615384615384615,
      "median_full": 493.0,
      "median_bi": 48.5,
      "median_ratio": 15.774632352941175,
-     "bi_only": 0.7131782945736435,
-     "n": 129,
+     "bi_only": 0.7153846153846154,
+     "n": 130,
      "n_both": 6
     }
    },
-   "left_out": [
-    "Memb rep 3"
-   ]
+   "left_out": []
   },
   "T2, long budget, floor 1e-4": {
    "by_tau": {
@@ -1268,14 +1266,14 @@
  },
  "run_counts": {
   "submitted": 8450,
-  "revision": 9079,
+  "revision": 9080,
   "results_rev1": 780,
   "results_rev1_pairs": 3120,
   "results_rev1_pairs_nf8": 3120,
   "results_rev1_scaling": 300,
   "results_rev1_scaling_nf8": 200,
   "results_rev1_acqopt": 260,
-  "results_rev1_long": 779,
+  "results_rev1_long": 780,
   "results_rev1_long_nf8": 520
  }
 }
