@@ -23,8 +23,8 @@ two (percentages may also match a fraction). For tables, put
     % src-table: paper_tables_si.tex "Table: final regret at best xi"
 
 anywhere before the tabular: each table row is then checked against the row
-of that generated block that starts with the same first cell. Integers must
-match exactly; decimals within rounding.
+of that generated block that starts with the same first cell. Report
+integers are exact; manuscript integers may round a report decimal (+-0.5).
 
 Status per line: traced (all numbers matched), STALE (a number does not
 match its anchors, or an anchor is missing or ambiguous; exit code 1), or
@@ -58,18 +58,24 @@ SRC_TABLE = re.compile(r'%\s*src-table:\s*(\S+)\s+"([^"]+)"')
 ANCHOR = re.compile(r'(\S+)\s+"([^"]+)"')
 
 
-def sig_tol(token):
-    """Half a unit in the last significant place of a numeric token; integers are exact."""
+def sig_tol(token, int_tol=0.0):
+    """Half a unit in the last significant place of a numeric token.
+
+    Integer tokens get int_tol: 0 for report values (an integer such as "2"
+    in "2-4D" must not absorb nearby values), 0.5 for manuscript values (so a
+    manuscript "51" may round a report median of 50.5, while two different
+    integers never match).
+    """
     t = token.lower().lstrip('+-')
     if '.' not in t and 'e' not in t:
-        return 0.0
+        return int_tol
     mant, _, exp = t.partition('e')
     exp = int(exp) if exp else 0
     dec = len(mant.split('.')[1]) if '.' in mant else 0
     return 0.5 * 10.0 ** max(min(exp - dec, 300), -300)
 
 
-def numbers(text):
+def numbers(text, int_tol=0.0):
     """(value, tolerance, token, is_percent) for each number in normalized text."""
     out = []
     for m in NUM.finditer(text):
@@ -79,7 +85,7 @@ def numbers(text):
         except ValueError:
             continue
         pct = text[m.end():m.end() + 2] == '\\%' or text[m.end():m.end() + 1] == '%'
-        out.append((v, sig_tol(tok), tok, pct))
+        out.append((v, sig_tol(tok, int_tol), tok, pct))
     return out
 
 
@@ -174,10 +180,10 @@ def check_file(tex, reps, include_small):
         if ms and not code.strip():  # comment-only line: applies to the next line with numbers
             pending = ms.group(1)
             continue
-        if i in skip or '% nocheck' in raw or not code.strip():
+        if i in skip or '% nocheck' in raw or r'\definecolor' in raw or not code.strip():
             continue
         in_table_row = table is not None and '&' in code
-        nums = [n for n in numbers(normalize(code))
+        nums = [n for n in numbers(normalize(code), int_tol=0.5)
                 if include_small or in_table_row
                 or not (n[0] == int(n[0]) and n[0] < 20 and 'e' not in n[2].lower())]
         if not nums:
@@ -194,8 +200,11 @@ def check_file(tex, reps, include_small):
             if row is None:
                 results.append((tex.name, i + 1, 'STALE', f'no row "{first}" in {label}', nums))
                 continue
-            src_nums = numbers(normalize(row))
-            bad = [n[2] for n in nums if not agrees(n, src_nums)]
+            src_nums = numbers(normalize(row))  # compare cell by cell, in order
+            if len(src_nums) != len(nums):
+                bad = [f"{len(nums)} numbers in row vs {len(src_nums)} in report row"]
+            else:
+                bad = [n[2] for n, s in zip(nums, src_nums) if not agrees(n, [s])]
             results.append((tex.name, i + 1, 'STALE' if bad else 'traced',
                             (f"mismatch {bad} vs " if bad else '') + label, nums))
             continue
