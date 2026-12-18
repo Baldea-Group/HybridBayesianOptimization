@@ -1265,5 +1265,17 @@
     "evals_1e3_bi": 50.5
    }
   ]
+ },
+ "run_counts": {
+  "submitted": 8450,
+  "revision": 9079,
+  "results_rev1": 780,
+  "results_rev1_pairs": 3120,
+  "results_rev1_pairs_nf8": 3120,
+  "results_rev1_scaling": 300,
+  "results_rev1_scaling_nf8": 200,
+  "results_rev1_acqopt": 260,
+  "results_rev1_long": 779,
+  "results_rev1_long_nf8": 520
  }
 }
