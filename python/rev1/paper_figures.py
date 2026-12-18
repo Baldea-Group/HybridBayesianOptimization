@@ -47,7 +47,7 @@ matplotlib.rcParams.update({
     'xtick.labelsize': 7, 'ytick.labelsize': 7, 'legend.fontsize': 7,
     'lines.linewidth': 1.0, 'axes.linewidth': 0.6,
     'xtick.direction': 'in', 'ytick.direction': 'in',
-    'savefig.bbox': 'tight', 'savefig.pad_inches': 0.02,
+    'savefig.bbox': 'tight', 'pdf.fonttype': 42, 'ps.fonttype': 42, 'savefig.pad_inches': 0.02,
 })
 
 

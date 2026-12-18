@@ -60,7 +60,7 @@ matplotlib.rcParams.update({
     'font.family': 'sans-serif', 'font.sans-serif': ['Arial', 'DejaVu Sans'],
     'font.size': 8, 'axes.titlesize': 8, 'axes.labelsize': 8, 'xtick.labelsize': 7,
     'ytick.labelsize': 7, 'legend.fontsize': 7, 'axes.linewidth': 0.6,
-    'xtick.direction': 'in', 'ytick.direction': 'in', 'savefig.bbox': 'tight',
+    'xtick.direction': 'in', 'ytick.direction': 'in', 'savefig.bbox': 'tight', 'pdf.fonttype': 42, 'ps.fonttype': 42,
     'savefig.pad_inches': 0.02,
 })
 
@@ -104,7 +104,7 @@ def fig_pairs(stats, out):
     ax.set_xticks(x)
     ax.set_xticklabels([f"{SHORT[p]}\n{d}D" for p, d in zip(order, dims)])
     ax.set_ylabel('bilevel advantage\n(decades of final regret)')
-    ax.legend(loc='upper left', frameon=False, ncol=1)
+    ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.2), frameon=False, ncol=1)
     ax.set_xlim(-0.6, len(order) - 0.4)
     save(fig, out, 'fig_pairs_advantage')
 
